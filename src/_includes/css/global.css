@@ -32,7 +32,6 @@
      * why no step is labelled for the mode that happens to use it.
      */
     --grey-0: #FFFFFF;
-    --grey-50: #F2F2F2;
     --grey-75: #E8E8E8;
     --grey-100: #E4E4E4;
     --grey-400: #909090;
@@ -41,8 +40,6 @@
     --grey-550: #6A6A6A;
     --grey-600: #666666;
     --grey-800: #3A3A3A;
-    --grey-850: #262626;
-    --grey-900: #171717;
     --grey-950: #111111;
     --grey-1000: #0C0C0C;
 
@@ -71,7 +68,6 @@
     --font-size-2: clamp(1.3447rem, 1.1774rem + 0.8368vi, 1.8259rem);   /* 21.5 -> 29.2 */
     --font-size-3: clamp(1.5128rem, 1.2515rem + 1.3066vi, 2.2641rem);   /* 24.2 -> 36.2 */
     --font-size-4: clamp(1.7019rem, 1.3174rem + 1.9228vi, 2.8075rem);   /* 27.2 -> 44.9 */
-    --font-size-5: clamp(1.9147rem, 1.3697rem + 2.7246vi, 3.4813rem);   /* 30.6 -> 55.7 */
 
     --space-3xs: clamp(0.25rem, 0.2283rem + 0.1087vi, 0.3125rem);
     --space-2xs: clamp(0.5rem, 0.4783rem + 0.1087vi, 0.5625rem);
@@ -107,11 +103,6 @@
        near-black, #262626 all but disappeared, so the dark side sits at
        about 1.7:1 against the background rather than 1.3:1. */
     --border-color: light-dark(var(--grey-100), var(--grey-800));
-    --surface-color: light-dark(var(--grey-50), var(--grey-900));
-    /* One step further from the page than --surface-color: the raised state
-       a surface takes on hover. Shares the border ramp step by coincidence,
-       not by role, so it is its own token rather than an alias. */
-    --surface-raised-color: light-dark(var(--grey-100), var(--grey-850));
 
     --link-color: var(--foreground-color);
     --link-underline-color: var(--faint-color);
@@ -125,14 +116,6 @@
 
     --blockquote-border-color: var(--border-color);
     --metadata-foreground-color: var(--foreground-color);
-    --input-border-color: var(--faint-color);
-    --input-focus-background-color: var(--surface-color);
-
-    --button-background-color: var(--surface-color);
-    --button-foreground-color: var(--foreground-color);
-    --button-hover-background-color: var(--surface-raised-color);
-    --button-hover-foreground-color: var(--foreground-color);
-
     --theme-toggle-foreground-color: var(--deemphasized-color);
     --theme-toggle-hover-foreground-color: var(--link-hover-color);
 
@@ -274,57 +257,14 @@ section {
     }
 }
 
-:is(input[type="text"], input[type="email"], input[type="search"], input[type="submit"], button) {
-    font-family: inherit;
-    font-size: inherit;
-    line-height: inherit;
-}
-
 /* Hue is hover-only, so every focusable element needs a keyboard equivalent
    or it has no affordance at all. This is the floor; the rules below add
    colour changes on top of it. Without it, elements with no bespoke focus
-   rule — summary chief among them — fall back to the browser's own ring,
-   which is a system hue rather than the site's accent. */
+   rule fall back to the browser's own ring, which is a system hue rather
+   than the site's accent. */
 :focus-visible {
     outline: var(--focus-outline);
     outline-offset: var(--focus-outline-offset);
-}
-
-input[type="text"], input[type="email"], input[type="search"] {
-    color: inherit;
-    background-color: transparent;
-    border: var(--border-width-default) solid var(--input-border-color);
-    border-radius: var(--border-radius-sm);
-    padding: var(--space-2xs) var(--space-2xs);
-
-    &::placeholder {
-        color: var(--deemphasized-color);
-    }
-
-    &:focus {
-        outline: var(--focus-outline);
-        outline-offset: var(--focus-outline-offset);
-        background-color: var(--input-focus-background-color);
-    }
-}
-
-input[type="submit"], button {
-    color: var(--button-foreground-color);
-    background-color: var(--button-background-color);
-    border: var(--border-width-default) solid var(--input-border-color);
-    border-radius: var(--border-radius-sm);
-    padding: var(--space-2xs) var(--space-xs);
-    cursor: pointer;
-
-    &:hover {
-        background-color: var(--button-hover-background-color);
-        color: var(--button-hover-foreground-color);
-    }
-
-    &:focus {
-        outline: var(--focus-outline);
-        outline-offset: var(--focus-outline-offset);
-    }
 }
 
 a {
@@ -497,11 +437,11 @@ blockquote {
     max-width: var(--main-width);
 }
 
-/* What spans the frame: section bars, the home page's sections, the lists
-   whose facts sit in the margin, and the post header, which puts the
-   publication details there. A page's content wrapper spans too, so that a
-   list inside it can; its own children are capped by the rule above. */
-.page > :is(.section-bar, section, .page-content, .margin-list, .list-header),
+/* What spans the frame: the home page's sections, a list page's header,
+   the lists, and the post header, which puts the publication details in the
+   margin. A page's content wrapper spans too, so that a list inside it can;
+   its own children are capped by the rule above. */
+.page > :is(section, .page-content, .list-header),
 .post > .post-header,
 .page > .post-header,
 .page-content > :is(.margin-list, .margin-grid, .archive-year) {
@@ -602,16 +542,6 @@ blockquote {
     line-height: 0;
 }
 
-/* The glyph is 16px inside a 40px target, so centring it left it 12px short
-   of the column's right edge while every other line on the page ended flush.
-   The target keeps its width and grows leftward into the gap after the nav
-   instead. */
-.theme-toggle__label .theme-toggle__icon {
-    left: auto;
-    right: 0;
-    transform: translateY(-50%);
-}
-
 .theme-toggle__input {
     position: absolute;
     opacity: 0;
@@ -644,13 +574,17 @@ blockquote {
     }
 }
 
+/* The glyph is 16px inside a 40px target, set against the target's right
+   edge rather than centred in it: centred, it fell 12px short of the
+   column's right edge while every other line on the page ended flush. The
+   target keeps its width and grows leftward into the gap after the nav. */
 .theme-toggle__icon {
     position: absolute;
     top: 50%;
-    left: 50%;
+    right: 0;
     width: 1rem;
     height: 1rem;
-    transform: translate(-50%, -50%);
+    transform: translateY(-50%);
     background-color: var(--theme-toggle-foreground-color);
     transition: background-color 0.2s ease, opacity 0.2s ease;
 }
@@ -717,14 +651,12 @@ blockquote {
 /*
  * The one reduced-motion block in this file, sited after the last transition
  * it has to answer for. Everything in global.css that moves is listed here —
- * the disclosure caret, the toggle's two icons, the monogram, the cascade — so a transition
- * added anywhere above has exactly one place to be registered. It is far from
- * most of what it covers, which is why it names its subjects rather than
- * leaving them to be found: the caret was declared 180 lines up and went
- * unlisted here for as long as it existed.
+ * the toggle's two icons, the monogram, the cascade — so a transition added
+ * anywhere above has exactly one place to be registered. It names its
+ * subjects rather than leaving them to be found, because most of them are
+ * declared well above it.
  */
 @media (prefers-reduced-motion: reduce) {
-    summary::before,
     .theme-toggle__icon,
     svg.logo {
         transition: none;
@@ -1648,11 +1580,5 @@ blockquote {
         flex-direction: column;
         align-items: flex-start;
         gap: var(--space-2xs);
-    }
-}
-
-@media only screen and (min-width: 568px) {
-    .header {
-        font-size: var(--font-size-0);
     }
 }

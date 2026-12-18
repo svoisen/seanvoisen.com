@@ -24,9 +24,6 @@ export default async function(eleventyConfig) {
     }
   });
   eleventyConfig.addPlugin(plugins.rss);
-  eleventyConfig.addPlugin(plugins.syntaxHighlight, {
-    preAttributes: { tabindex: 0 }
-  });
 
   eleventyConfig.addPlugin(plugins.eleventyImageTransformPlugin, {
     extensions: 'html',

@@ -1,8 +1,6 @@
 ---
 layout: base
 ---
-{% set pageSubtitle = subtitle or (navigation.items | getDescription(page.url)) %}
-
 {#
     The list-shaped index pages open on the page's title and its own line
     under it, with any facts about the list beside them in the margin. The
@@ -42,6 +40,7 @@ layout: base
         content has not changed in a year. The sitemap prefers the same
         field for the same reason.
     #}
+    {%- set pageSubtitle = subtitle or (navigation.items | getDescription(page.url)) %}
     <header class="page-header post-header">
         <h1 class="page-title">{{ title }}</h1>
         {% if pageSubtitle %}

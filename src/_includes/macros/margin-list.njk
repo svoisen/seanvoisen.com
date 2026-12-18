@@ -32,7 +32,7 @@
         <span class="margin-list__summary">{{ summary }}</span>
         {%- endif %}
     </span>
-    <span class="margin-list__fact margin-list__fact--strong{% if quietFact %} margin-list__fact--quiet{% endif %}">{{ fact }}</span>
+    <span class="margin-list__fact{% if quietFact %} margin-list__fact--quiet{% endif %}">{{ fact }}</span>
 </li>
 {% endmacro %}
 
@@ -43,13 +43,13 @@
         <span class="margin-list__title"><a href="{{ item.url }}">{{ item.data.title }}</a></span>
         <span class="margin-list__summary">{{ item.data.description }}</span>
     </span>
-    <span class="margin-list__fact margin-list__fact--date">{{ item.data.year | projectDate }}</span>
+    <span class="margin-list__fact">{{ item.data.year | projectDate }}</span>
 </li>
 {% endmacro %}
 
 {% macro postRow(item, dateFormat = "monthYear") %}
 <li class="margin-list__row">
     <span class="margin-list__title"><a href="{{ item.url }}">{{ item.data.title }}</a></span>
-    <time class="margin-list__fact margin-list__fact--date" datetime="{{ item.date | w3Date }}">{% if dateFormat == "monthDay" %}{{ item.date | monthDay }}{% else %}{{ item.date | monthYear }}{% endif %}</time>
+    <time class="margin-list__fact" datetime="{{ item.date | w3Date }}">{% if dateFormat == "monthDay" %}{{ item.date | monthDay }}{% else %}{{ item.date | monthYear }}{% endif %}</time>
 </li>
 {% endmacro %}
