@@ -37,6 +37,7 @@
     --grey-100: #E4E4E4;
     --grey-400: #909090;
     --grey-450: #8F8F8F;
+    --grey-500: #707070;
     --grey-550: #6A6A6A;
     --grey-600: #666666;
     --grey-800: #3A3A3A;
@@ -98,6 +99,10 @@
     --foreground-color: light-dark(var(--grey-950), var(--grey-75));
     --deemphasized-color: light-dark(var(--grey-600), var(--grey-400));
     --faint-color: light-dark(var(--grey-450), var(--grey-550));
+    /* The dates and other facts in the lists, and the bar's way on. Darker
+       than --faint-color in light mode, which is too light for text this
+       small (3.3:1); #707070 is 4.95:1 on white. */
+    --date-color: light-dark(var(--grey-500), var(--grey-400));
     /* Hairlines. Dark needs a wider step than light to read as a line: on
        near-black, #262626 all but disappeared, so the dark side sits at
        about 1.7:1 against the background rather than 1.3:1. */
@@ -187,10 +192,6 @@
     --frame-columns: minmax(0, var(--measure)) var(--margin-width);
     --frame-width: calc(var(--measure) + var(--column-gap) + var(--margin-width));
 
-    /* On phones, where the margin has folded away, a list keeps its facts
-       in a narrow column on the left instead. Wide enough for the longest
-       fact on the site in tracked caps ("MADEFIRE", "NOV 2026") on one line. */
-    --fact-column: 5.25rem;
 
     /* The page's right-hand edge, and its left edge on narrow screens.
        --space-m rather than the --space-xl it was: at phone widths 32px a
@@ -503,7 +504,7 @@ blockquote {
 .page > :is(.section-bar, section, .page-content, .margin-list, .list-header),
 .post > .post-header,
 .page > .post-header,
-.page-content > :is(.margin-list, .margin-grid) {
+.page-content > :is(.margin-list, .margin-grid, .archive-year) {
     max-width: none;
 }
 
@@ -962,14 +963,13 @@ blockquote {
 }
 
 /*
- * A list page's standfirst. The bar heading these pages is a tracked-caps
- * label with no room in it for a sentence, so the page's own description —
- * the same line the Directory files it under — sits between the bar and the
- * list. Held at the summary tier: the list is the page, this is a gloss on
- * it, and it reads in the UI face because everything below it does.
+ * A list page's standfirst: the page's own description — the same line the
+ * Directory files it under — under the page's title. Held at the summary
+ * tier: the list is the page, this is a gloss on it, and it reads in the UI
+ * face because everything below it does.
  */
 .list-intro {
-    margin: 0 0 var(--space-xl) 0;
+    margin: 0;
     font-family: var(--font-family-ui);
     font-size: var(--font-size-0);
     line-height: var(--line-height);
@@ -1001,65 +1001,36 @@ blockquote {
     }
 }
 
-/* A list page's intro and the facts about the list. The facts are moved
-   down so the label's cap height meets the intro's: 0.477em is the intro's
-   cap top at 1.6 leading, 0.402em the label's at 1.45. */
+/* A list page's title, its intro, and the facts about the list. The facts
+   are moved down so the label's cap height meets the title's: 0.252em is
+   the h1's cap top at 1.15 leading, 0.402em the label's at 1.45, the same
+   offset the post header uses. */
 .list-header {
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+
+    & > .page-title {
+        margin: 0;
+    }
 
     & > .list-intro {
-        margin-bottom: 0;
+        margin: var(--space-2xs) 0 0 0;
     }
 
     & > .facts {
-        margin-top: calc(0.477 * var(--font-size-0) - 0.402 * var(--font-size--2));
+        margin-top: calc(0.252 * var(--font-size-4) - 0.402 * var(--font-size--2));
     }
 }
 
-/*
- * Section bar. One hairline-and-label primitive for every section heading
- * on the site, and for the heading of the list-shaped index pages. The
- * label is uppercased here rather than in the macro so the text stays in
- * sentence case for assistive technology.
- */
-.section-bar {
-    border-top: 1px solid var(--border-color);
-    padding-top: var(--space-s);
-    margin-bottom: var(--space-l);
-    font-family: var(--font-family-ui);
-
-    /* The label's line box as a length, so every bar is the same height
-       whatever the type around it. */
-    --section-bar-line: calc(var(--font-size--2) * var(--metadata-line-height));
+/* The archive's years, one after another. */
+.archive-year + .archive-year {
+    margin-top: var(--space-3xl);
 }
 
-/* A rule divides one thing from another, so a bar that opens the page has
-   nothing to draw: the space under the header already separates it from the
-   header. Scoped to the page's own first child, which leaves the bars inside
-   a composed page — the home page's sections — with their rules intact. */
-.page > .section-bar:first-child {
-    border-top: none;
-    padding-top: 0;
-}
-
-.section-bar__label {
-    margin: 0;
-    font-size: var(--font-size--2);
-    font-weight: 400;
-    line-height: var(--section-bar-line);
-    letter-spacing: 0.112em;
-    text-transform: uppercase;
-    color: var(--deemphasized-color);
-}
-
-/*
- * The way on from a list: "All essays", "All posts", the full work history.
- * It closes the list it belongs to rather than sitting in the bar above it,
- * so it reads as the list continuing, in the summary tier and without the
- * underline the body links carry; hover and focus put it back.
- */
-.list-more {
-    margin: var(--space-m) 0 0 0;
+/* A closing line under a list that leads somewhere without a bar of its own
+   to carry the way on: a topic's "All topics". In the summary tier, without
+   the underline the body links carry; hover and focus put it back. */
+.list-coda {
+    margin: var(--space-l) 0 0 0;
     font-family: var(--font-family-ui);
     font-size: var(--font-size--1);
     line-height: 1.5;
@@ -1077,72 +1048,126 @@ blockquote {
     }
 }
 
-.list-more__arrow {
+.list-coda__arrow {
     margin-left: 0.35em;
 }
 
 /*
- * Margin list. Each row lays itself out on the page frame's two columns —
- * the entry in the main column, its fact (a date, an organisation) in the
- * margin column — per row rather than one grid over the whole list, so a
- * row can stand alone and a list can be any element. The fact comes after
- * the entry in the markup, so a screen reader hears the title first, as the
- * eye reads it.
+ * Section bar. One label-and-rule primitive for every section heading on
+ * the site: the home page's sections and the archive's years. The label
+ * sits on the left; the way on from the section ("All writing") or a fact
+ * about it (a year's count) on the right; a solid rule under both spans the
+ * frame and opens the list. The label is uppercased here rather than in the
+ * macro so the text stays in sentence case for assistive technology.
+ */
+.section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: var(--space-s);
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid var(--foreground-color);
+    font-family: var(--font-family-ui);
+    font-size: var(--font-size--2);
+    font-weight: 600;
+    line-height: var(--metadata-line-height);
+    text-transform: uppercase;
+}
+
+.section-bar__label {
+    margin: 0;
+    font-size: var(--font-size--2);
+    font-weight: 600;
+    line-height: var(--metadata-line-height);
+    letter-spacing: 0.112em;
+    color: var(--deemphasized-color);
+}
+
+/* The way on and the count sit a tier below the label: the label names the
+   section, these are about it. Without the underline the body links carry;
+   hover and focus put it back. */
+.section-bar__more,
+.section-bar__aside {
+    letter-spacing: 0.08em;
+    color: var(--date-color);
+}
+
+.section-bar__more {
+    text-decoration-line: none;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--link-hover-color);
+        text-decoration-line: underline;
+        text-decoration-color: currentColor;
+    }
+}
+
+.section-bar__arrow {
+    margin-left: 0.35em;
+}
+
+/*
+ * Ledger list. Each row lays itself out on the frame — its fact (a date, a
+ * year, an organisation) right-aligned in a narrow column at the start of
+ * the main column, the entry beside it, the margin column left empty — per
+ * row rather than one grid over the whole list, so a row can stand alone
+ * and a list can be any element. A hairline between rows spans the frame,
+ * like the bar above the list. The fact comes after the entry in the
+ * markup, so a screen reader hears the title first.
+ *
+ * --ledger-fact is wide enough for the longest fact on one line: "Nov 2026"
+ * and "Madefire" in the lists that run across years, "Nov 30" in the
+ * archive's years, which set the narrower column with --by-day.
  */
 .margin-list {
+    --ledger-fact: 6.5rem;
+    --ledger-gap: var(--space-l);
+
     margin: 0;
     padding: 0;
     list-style: none;
     font-family: var(--font-family-ui);
 }
 
+.margin-list--by-day {
+    --ledger-fact: 4.5rem;
+}
+
+/* The title's track ends where the main column does. --main-width resolves
+   its percentage against the row, which spans the frame. */
 .margin-list__row {
     position: relative;
     display: grid;
-    grid-template-columns: var(--frame-columns);
-    column-gap: var(--column-gap);
+    grid-template-columns:
+        var(--ledger-fact)
+        minmax(0, calc(var(--main-width) - var(--ledger-fact) - var(--ledger-gap)));
+    column-gap: var(--ledger-gap);
     align-items: baseline;
+    padding-block: var(--space-xs);
 }
 
-/* A one-line row of dated titles sits tighter than a two-line row carrying a
-   summary — the difference the design draws between a list of posts and a
-   list of roles. */
 .margin-list__row:not(:last-child) {
-    margin-bottom: var(--space-s);
-}
-
-.margin-list__row:has(.margin-list__entry):not(:last-child) {
-    margin-bottom: var(--space-m);
+    border-bottom: 1px solid var(--border-color);
 }
 
 /* Every child is placed explicitly, on one row. The fact leaves the flow
    when its value repeats, and without named placement the entry could slide
    into the empty track and break the alignment line. */
 .margin-list__row > * {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
 }
 
-.margin-list__fact {
-    grid-column: 2;
+/* Every fact reads at one tier, set in sentence case like the titles beside
+   it: in a column of its own it needs no caps to read as a fact. */
+.margin-list__row > .margin-list__fact {
+    grid-column: 1;
+    text-align: right;
     font-size: var(--font-size--1);
-    color: var(--deemphasized-color);
-}
-
-/* Dates take the same tracked caps as the post and page metadata, so a date
-   reads as the same kind of fact wherever it appears. */
-.margin-list__fact--date {
-    font-size: var(--font-size--2);
-    line-height: var(--metadata-line-height);
-    letter-spacing: 0.112em;
-    text-transform: uppercase;
-}
-
-/* The margin carries a date on the post lists and an organisation on the
-   work list. Both are facts about the entry, so both sit in the deemphasized
-   tier the margin column uses for everything. */
-.margin-list__fact--strong {
-    color: var(--deemphasized-color);
+    line-height: 1.5;
+    color: var(--date-color);
 }
 
 /* A repeated organisation leaves the visual column but stays in the
@@ -1510,9 +1535,9 @@ blockquote {
 /*
  * Narrow screens. Below 720px the margin column would leave the main column
  * a few words a line, so it folds away and the frame becomes one column.
- * The facts it carried find new places: in a list, a narrow column on the
- * left of each row, so the titles still line up down the page; in a post's
- * header, a line of tracked caps under the standfirst.
+ * The lists never used it — their facts lead each row — so only a post's
+ * header has facts to move: they become a line of tracked caps under the
+ * standfirst.
  */
 @media only screen and (max-width: 719px) {
     :root {
@@ -1520,37 +1545,21 @@ blockquote {
         --column-gap: 0px;
     }
 
-    /* The fact moves from the right-hand margin to a narrow column on the
-       left, on the title's first line. An empty fact (the reading section's)
-       keeps its column, so its titles share the same edge as the rest. */
-    .margin-list__row {
-        grid-template-columns: var(--fact-column) minmax(0, 1fr);
-        column-gap: var(--space-s);
+    /* The lists keep their fact column, narrower and a step smaller, and
+       the margin it no longer has to leave room for is already gone. A
+       repeated organisation stays out of the column, as it does on wide
+       screens: the first role at an employer names it for the run. */
+    .margin-list {
+        --ledger-fact: 4rem;
+        --ledger-gap: var(--space-xs);
     }
 
-    .margin-list__row > * {
-        grid-column: 2;
+    .margin-list--by-day {
+        --ledger-fact: 2.875rem;
     }
 
     .margin-list__row > .margin-list__fact {
-        grid-column: 1;
         font-size: var(--font-size--2);
-        line-height: var(--metadata-line-height);
-        letter-spacing: 0.112em;
-        text-transform: uppercase;
-    }
-
-    /* On a phone each row shows its organisation, so the second and third
-       roles at one employer are not left with nothing filing them; the
-       column is narrow enough that the repetition reads as a column rather
-       than as noise. The value stayed in the markup for this. */
-    .margin-list__fact--quiet {
-        position: static;
-        width: auto;
-        height: auto;
-        overflow: visible;
-        white-space: normal;
-        clip-path: none;
     }
 
     /* The facts become one line of tracked caps under the standfirst. The

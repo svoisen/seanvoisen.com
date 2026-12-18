@@ -5,7 +5,7 @@ permalink: "/thinking/"
 listPage: true
 ---
 
-{% from "macros/postlist.njk" import postList %}
+{% from "macros/postlist.njk" import postArchive %}
 {% set thinking = collections.thinking | reverse %}
 
-{{ postList(thinking) }}
+{{ postArchive(thinking) }}

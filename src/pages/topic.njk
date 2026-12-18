@@ -28,7 +28,16 @@ eleventyComputed:
     index under a heading nobody chose.
 #}
 
-{% from "macros/section-bar.njk" import listMore %}
-{% from "macros/postlist.njk" import postList %}
-{{ postList(collections[tag] | reverse) }}
-{{ listMore("All topics", "/topics/") }}
+{#
+    A topic long enough to span several years reads as the archive does, a
+    section per year. A short one stays a single list: split by year, most
+    of its sections would hold one post.
+#}
+{% from "macros/postlist.njk" import postArchive, postList %}
+{% set posts = collections[tag] | reverse %}
+{% if posts.length > 8 %}
+{{ postArchive(posts) }}
+{% else %}
+{{ postList(posts) }}
+{% endif %}
+<p class="list-coda"><a href="/topics/">All topics<span class="list-coda__arrow" aria-hidden="true">&rarr;</span></a></p>

@@ -5,7 +5,7 @@ permalink: "/writing/"
 listPage: true
 ---
 
-{% from "macros/postlist.njk" import postList %}
+{% from "macros/postlist.njk" import postArchive %}
 {% set writing = collections.writing | reverse %}
 
-{{ postList(writing) }}
+{{ postArchive(writing) }}

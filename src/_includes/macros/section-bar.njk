@@ -1,29 +1,32 @@
 {#
-    The section bar: a hairline and a tracked-caps label, spanning the page
-    frame. Used as a section heading on composed pages and as the page
-    heading on the list-shaped index pages, which is why the heading level is
-    a parameter rather than fixed — a page needs exactly one h1.
+    The section bar: a tracked-caps label over a rule that spans the page
+    frame. Used as the heading of each section on the home page and of each
+    year on the archives. The heading level is a parameter so the bar can sit
+    under whatever heads the page.
 
-    The bar carries only its label. Facts about the list (a count, a date)
-    go in the margin column; the way on from a list closes the list instead,
-    with `listMore` below.
-#}
-{% macro sectionBar(label, level = 2) %}
-<div class="section-bar">
-    <h{{ level }} class="section-bar__label">{{ label }}</h{{ level }}>
-</div>
-{% endmacro %}
+    The bar's right-hand end carries one of two things, or nothing:
 
-{#
-    The way on from a list — "All essays", the full work history — set as the
-    list's last line, in the main column.
-
+    `more` is the way on from the section, { label, href }: "All writing →".
     The arrow is drawn for on-site destinations only. An off-site one already
     carries the external-link icon the global rule hangs off every such
     anchor, and the two marks side by side say the same thing twice. The test
     is the one that rule makes — a "//" in the href — so a link cannot end up
-    with both marks or with neither.
+    with both marks or with neither. `more.hidden` is optional text read out
+    after the label and kept off the screen, for a short label that would not
+    say where it goes on its own (a screen reader's list of links).
+
+    `aside` is a plain fact about the section: a year's post count.
+
+    `id` goes on the heading, for a section that names itself by it with
+    aria-labelledby.
 #}
-{% macro listMore(label, href) %}
-<p class="list-more"><a href="{{ href }}">{{ label }}{% if "//" not in href %}<span class="list-more__arrow" aria-hidden="true">&rarr;</span>{% endif %}</a></p>
+{% macro sectionBar(label, level = 2, more = null, aside = null, id = null) %}
+<div class="section-bar">
+    <h{{ level }} class="section-bar__label"{% if id %} id="{{ id }}"{% endif %}>{{ label }}</h{{ level }}>
+    {%- if more %}
+    <a class="section-bar__more" href="{{ more.href }}">{{ more.label }}{% if more.hidden %}<span class="visual-hidden"> {{ more.hidden }}</span>{% endif %}{% if "//" not in more.href %}<span class="section-bar__arrow" aria-hidden="true">&rarr;</span>{% endif %}</a>
+    {%- elif aside %}
+    <span class="section-bar__aside">{{ aside }}</span>
+    {%- endif %}
+</div>
 {% endmacro %}
