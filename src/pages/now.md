@@ -3,35 +3,36 @@ layout: page
 title: Now
 permalink: /now/
 date: git Last Modified
-lastUpdated: 2025-02-23
+lastUpdated: 2026-12-19
 showUpdated: true
 ---
 
-This is my [now page](https://nownownow.com/about), a brief summary of what I'm currently focused on.
+We're currently enjoying a reprieve from what has already proven to be a very wet El Niño winter here in Northern California. The sun is out, and as I write these words I'm watching the sun's rays warm the earth in our yard, the moisture on the damp concrete and dew-laden trees evaporating into a fine, visible mist.
 
-A very wet and cold winter seems to be slowly giving way to spring, and it's warming up here in Northern California. The cherry plum tree in my backyard has started to bloom, and my kids and I just returned from a neighborhood bike ride and trip to the local gelato shop. If it weren't for having to bear witness to the ongoing and rampant destruction of democracy in the United States, life would be pretty good right now.
+Supposedly this warm and sunny reprieve will be short-lived, however, as the rain is predicted to return with force in January. I don't mind. I enjoy a good, wet, foggy afternoon hike along the oak-lined trails behind our home, something I find meditative and conducive to deeper thinking. Just like Nietzsche, I write best with my feet. In the rain, apparently.
 
-Here's what I'm currently up to...
+## Settling into my new role as an engineering leader at Figma
 
-## Leading "design engineers"...
+In mid-November I started a new job as a Director of Engineering at [Figma](https://figma.com), leading the engineering teams that build new expressive capabilities like animation, shaders and vector drawing into the Figma platform. This job transition follows nearly six years at Adobe, where I spent a total of over thirteen years of my career.
 
-...or UX engineers or design technologists or whatever you'd like to call them. I'm currently in the fortunate position to be leading a 40+ person organization of incredibly talented hybrid designer-developers at [Adobe](https://adobe.design) who do everything from build [our design system](https://spectrum.adobe.com) to partner with product teams on
-high-fidelity prototyping of new products and features.
+I'm reminding myself that building context in a new work environment takes time, and that this context-building is even harder the higher up the management chain you go, because you're expected to know that much more about the business, the product and the teams you lead. It's even harder when you jump in as an engineering leader in a place where you've never been an engineer yourself. The last time I did that was when I worked at Mozilla, where I had to learn how an entire slice of the browser engine worked, and I remember that it took me a long time to get a decent grasp on the technical aspects of the job.
 
-Beyond growing the team, I'm currently focused on exploring the future of UX engineering and prototyping in a world where AI-based tools are rapidly empowering designer-developer generalists like those on my team to do even more. Much of this is separating AI hype from reality; determining what really works and actually makes a difference in real-world use cases beyond the most rudimentary.
+So, I'm trying to be patient and forgiving of myself while drinking from the information firehose. It's relentless, but I'll get there. Fortunately, everyone at Figma has been incredibly helpful, welcoming and supportive as I get up to speed.
 
-## Writing and working on this site
+## Making more time for writing
 
-Most of my spare time for side projects has been focused on getting a new version of this site both redesigned, migrated from Jekyll to [Eleventy](https://www.11ty.dev/), and ported over to a new domain. If you're reading this, it means I finally got it to the point where I'm comfortable sharing it publicly. I anticipate I'll be continuing to tweak the design and adding new features or refactoring in the months to come.
+Every year I pledge to develop a stronger and more consistent writing habit, and every year I fail to do it. Like Charlie Brown trying to kick that damn football, I'm aiming to make 2027 different, but given the note above about starting a new job, I know I need to set realistic expectations about energy and total output.
 
-## Parenting and outdoors-focused travel
+2024 and 2025 were probably my best years for writing. This past year, however, I spent the bulk of what would have been my dedicated writing hours on experiments in building personal software using AI (which I justify as a form of professional development). I built a lot, including [Cartena](/writing/personal-software-as-research-platform/)—a tool I now use multiple times a week—but I can't say any of it felt as rewarding as a well-written essay, journal or blog post. When you allow an LLM to write all the code, it's hard to really call any personal software you build uniquely your *own*. But a good piece of writing, in your own voice, hand-crafted, using farm-to-table words, will always feel special.
 
-My kids are now 6 and almost 8, which has made travel and family outings *much* easier than ever before. We just returned from a short, local trip to Monterey and Carmel to explore the tide pools and California coast. And we have a few camping trips planned for later in the spring and early summer that I'm very much looking forward to.
+## Building up my public notebook
 
-## Learning Julia
+Related to the above, I've been taking more "evergreen" notes in Obsidian, and I recently started [publishing them on the web](https://notes.seanvoisen.com). This public notebook is still rather sparse; I have hundreds of unpublished notes, which I aim to make public throughout the year in a slow trickle.
 
-One of my goals this year is to get back into creative coding for pen plotters using a new programming language. Historically, I have always used Python and the [Vsketch](https://vsketch.readthedocs.io/en/latest/) environment. However, I was always frustrated by Python's poor performance, and really wanted a language with a better REPL experience for rapid experimentation. After a lot of evaluation of various Lisp flavors, I've landed on [Julia](https://julialang.org/) instead for future projects. It's still early days, but I'm having a lot of fun learning.
+I mostly write to think and reflect. Interconnected notes work surprisingly well as a low-stakes way to do exactly this. When I don't feel I have the ideas or energy to write a full essay or blog post, I'll spend a few minutes writing a note. Because they're not polished, the words always come easier. And eventually, these notes—usually a collection of them—seed the ideas behind a longer post, which reduces how often I end up writing longer pieces "from scratch."
 
-## Baking bread
+There's a balance to all this, because it's easy to let note-taking become an act of perennial gardening that never bears fruit. But if I regularly approach note-taking purely as fodder for something to publish, I tend not to fall into this trap.
 
-On weekends I'm still baking sourdough bread and bagels. I recently acquired a [Challenger Bread Pan](https://challengerbreadware.com/product/the-challenger-bread-pan/) and it has been a game-changer, especially for batard-shaped loaves. It's expensive, but I love it.
+## Baking things
+
+Baking is one of those activities that gets me out of my mind, away from the computer, and into my hands. And there's nothing like the holiday season to encourage a good baking spree. Once again, I find myself baking bagels, bread, banana muffins and other goodies for friends and family, and it feels really nice.
