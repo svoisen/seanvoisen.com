@@ -4,33 +4,42 @@
  */
 
 /*
- * Thumbnail rows. The picture sits in the main column beside the title and
- * summary, and the year sits in the margin where every other list keeps its
- * date. The row is laid out on the frame's tracks with the thumbnail cut
- * out of the main column's start, so the year still lines up with the dates
- * in the sections above and below.
+ * Thumbnail rows. The year leads the row in the fact column, like every
+ * other list's date; the picture follows it in the main column, beside the
+ * title and summary. The row is laid out on the ledger's tracks with the
+ * thumbnail cut out of the title's, so every title on the page still ends
+ * where the main column does.
  */
 .margin-list__row--project {
-    --thumb-width: clamp(7rem, 12vw, 10.5rem);
+    --thumb-width: 7.5rem;
+    --thumb-gap: var(--space-l);
     grid-template-columns:
+        var(--ledger-fact)
+        var(--ledger-gap)
         var(--thumb-width)
-        var(--space-l)
-        minmax(0, calc(var(--measure) - var(--thumb-width) - var(--space-l)))
-        var(--column-gap)
-        var(--margin-width);
+        var(--thumb-gap)
+        minmax(0, calc(var(--main-width) - var(--ledger-fact) - var(--ledger-gap) - var(--thumb-width) - var(--thumb-gap)));
     column-gap: 0;
+    align-items: start;
 
     & > .margin-list__thumb {
-        grid-column: 1;
-        align-self: start;
-    }
-
-    & > .margin-list__entry {
         grid-column: 3;
     }
 
-    & > .margin-list__fact {
+    & > .margin-list__entry {
         grid-column: 5;
+    }
+
+    /* Dropped so the year shares the title's first line rather than sitting
+       on the picture's top edge: the row aligns to the start, because the
+       picture has no text line to share a baseline with. Each term is that
+       line's baseline below the top of its line box, half the leading plus
+       the ascent, from IBM Plex Sans's metrics (ascent 1.025em, descent
+       0.275em): 1.035em for the title at 1.32 leading, 1.125em for the fact
+       at 1.5. */
+    & > .margin-list__fact {
+        grid-column: 1;
+        margin-top: calc(var(--font-size-0) * 1.035 - var(--font-size--1) * 1.125);
     }
 }
 
@@ -57,37 +66,16 @@
     }
 }
 
+/* Phones: the same row, smaller. The picture shrinks to a 72px crop, and
+   the year's drop is recomputed for the fact's smaller size. A project can
+   move the crop off-centre with `thumbnailFocus`. */
 @media only screen and (max-width: 719px) {
-    /* The margin has folded away, so the row takes the phone lists' two
-       columns. The fact column holds a small crop of the thumbnail; the
-       title and summary sit beside it in the main column, on the same edge
-       as every other title on the page, with the year closing the entry. A
-       project can move the crop off-centre with `thumbnailFocus`. */
     .margin-list__row.margin-list__row--project {
-        grid-template-columns: var(--fact-column) minmax(0, 1fr);
-        column-gap: var(--space-s);
-        align-items: start;
-
-        /* Dropped so the picture's top edge meets the top of the title's
-           capitals rather than the top of its line box. In IBM Plex Sans
-           (ascent 1.025, descent 0.275, cap height 0.698) at the title's
-           1.32 line height, the caps start 0.337em down: 0.01em of
-           half-leading plus 0.327em of ascent above the cap line. */
-        & > .margin-list__thumb {
-            grid-column: 1;
-            grid-row: 1 / span 2;
-            margin-top: calc(var(--font-size-0) * 0.337);
-        }
-
-        & > .margin-list__entry {
-            grid-column: 2;
-            grid-row: 1;
-        }
+        --thumb-width: 4.5rem;
+        --thumb-gap: var(--space-xs);
 
         & > .margin-list__fact {
-            grid-column: 2;
-            grid-row: 2;
-            margin-top: var(--space-3xs);
+            margin-top: calc(var(--font-size-0) * 1.035 - var(--font-size--2) * 1.125);
         }
     }
 }

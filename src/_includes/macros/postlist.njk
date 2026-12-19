@@ -1,9 +1,29 @@
 {#
-    The archive list: every post, month and year in the margin. Built from the same
-    rows as the home page's sections so that following "All essays →" does not
-    change the shape of the list you were just reading.
+    The post lists. Built from the same rows as the home page's sections so
+    that following "All essays →" does not change the shape of the list you
+    were just reading.
+
+    `postArchive` is the archive: one section per year, newest first, each
+    opening on a bar with the year and its count, every post under it dated
+    by month and day. `postList` is the same rows without the years, for a
+    list short enough that a section per year would mostly hold one post.
 #}
 {% from "macros/margin-list.njk" import postRow %}
+{% from "macros/section-bar.njk" import sectionBar %}
+
+{% macro postArchive(items) %}
+{%- for group in items | groupByYear %}
+{%- set count = group.items.length %}
+<section class="archive-year" aria-labelledby="year-{{ group.year }}">
+    {{ sectionBar(group.year, 2, aside = count ~ (" post" if count == 1 else " posts"), id = "year-" ~ group.year) }}
+    <ul class="margin-list margin-list--by-day">
+    {%- for item in group.items %}
+    {{ postRow(item, "monthDay") }}
+    {%- endfor %}
+    </ul>
+</section>
+{%- endfor %}
+{% endmacro %}
 
 {% macro postList(items) %}
 <ul class="margin-list">

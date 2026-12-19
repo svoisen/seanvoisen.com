@@ -24,9 +24,6 @@ export default async function(eleventyConfig) {
     }
   });
   eleventyConfig.addPlugin(plugins.rss);
-  eleventyConfig.addPlugin(plugins.syntaxHighlight, {
-    preAttributes: { tabindex: 0 }
-  });
 
   eleventyConfig.addPlugin(plugins.eleventyImageTransformPlugin, {
     extensions: 'html',
@@ -50,9 +47,11 @@ export default async function(eleventyConfig) {
   eleventyConfig.addFilter("w3Date", filters.w3Date);
   eleventyConfig.addFilter("htmlDate", filters.htmlDate);
   eleventyConfig.addFilter("monthYear", filters.monthYear);
+  eleventyConfig.addFilter("monthDay", filters.monthDay);
   eleventyConfig.addFilter("projectDate", filters.projectDate);
   eleventyConfig.addFilter("head", filters.head);
   eleventyConfig.addFilter("filter", filters.filter);
+  eleventyConfig.addFilter("groupByYear", filters.groupByYear);
   eleventyConfig.addFilter("postcss", filters.postCssFilter);
   eleventyConfig.addFilter("titlecase", filters.titlecase);
   eleventyConfig.addFilter("navigationItems", filters.navigationItems);
