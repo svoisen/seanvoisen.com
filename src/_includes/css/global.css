@@ -176,7 +176,7 @@
     --frame-width: calc(var(--measure) + var(--column-gap) + var(--margin-width));
 
 
-    /* The page's right-hand edge, and its left edge on narrow screens.
+    /* The page's edges on narrow screens, where --page-inset closes to it.
        --space-m rather than the --space-xl it was: at phone widths 32px a
        side read as more air than the page wanted. On a 393px phone the
        column is 353px against the 328px --space-xl left it. Set from the
@@ -187,7 +187,8 @@
     /* The left edge the frame hangs from: 96px at the wide end, closing to
        the page gutter as the viewport narrows. It stops growing there, so
        on a very wide screen the frame stays anchored left with the open
-       space to its right. */
+       space to its right. The right edge takes the same value, so once the
+       frame fills the viewport the two margins match and it reads centred. */
     --page-inset: clamp(var(--page-gutter), 10vw - 3rem, 6rem);
 
     /* Icons */
@@ -425,9 +426,8 @@ blockquote {
 .main,
 .header,
 .footer {
-    max-width: calc(var(--page-inset) + var(--frame-width) + var(--page-gutter));
-    padding-left: var(--page-inset);
-    padding-right: var(--page-gutter);
+    max-width: calc(var(--page-inset) + var(--frame-width) + var(--page-inset));
+    padding-inline: var(--page-inset);
 }
 
 /* Everything in the frame reads in the main column unless it says otherwise. */
@@ -1068,9 +1068,13 @@ blockquote {
 }
 
 /* The title's track ends where the main column does. --main-width resolves
-   its percentage against the row, which spans the frame. */
+   its percentage against the row, which spans the frame.
+
+   margin: 0 undoes the prose list item's bottom margin. It fell below each
+   row's hairline, so every row but the first sat lower between its rules. */
 .margin-list__row {
     position: relative;
+    margin: 0;
     display: grid;
     grid-template-columns:
         var(--ledger-fact)
