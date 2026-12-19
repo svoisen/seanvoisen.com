@@ -1068,9 +1068,13 @@ blockquote {
 }
 
 /* The title's track ends where the main column does. --main-width resolves
-   its percentage against the row, which spans the frame. */
+   its percentage against the row, which spans the frame.
+
+   margin: 0 undoes the prose list item's bottom margin. It fell below each
+   row's hairline, so every row but the first sat lower between its rules. */
 .margin-list__row {
     position: relative;
+    margin: 0;
     display: grid;
     grid-template-columns:
         var(--ledger-fact)
