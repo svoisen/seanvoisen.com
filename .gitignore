@@ -4,3 +4,4 @@ dist/
 .cache
 .env
 .claude/worktrees/
+.claude/launch.json
