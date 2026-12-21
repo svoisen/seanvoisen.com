@@ -1,15 +1,15 @@
 {#
-    One year of the shelf: the year's heading and its covers in the main
-    column, the year's count in the margin as the same description list a
-    post's facts use.
+    One year of the shelf, shaped like a year of the archives: a section bar
+    with the year and its count, then the year's covers across the whole
+    frame. There is nothing to put in the margin here, so the shelf takes it.
 #}
+{% from "macros/section-bar.njk" import sectionBar %}
+
 {% macro bookshelfSection(books, year) %}
 {%- set yearBooks = books | filter("year", year) %}
-<section class="bookshelf-year margin-grid" aria-labelledby="year-{{ year }}">
-    <h2 id="year-{{ year }}">{{ year }}</h2>
-    <dl class="facts">
-        <div class="facts__item"><dt>Read</dt><dd>{{ yearBooks.length }} {{ "book" if yearBooks.length == 1 else "books" }}</dd></div>
-    </dl>
+{%- set count = yearBooks.length %}
+<section class="archive-year" aria-labelledby="year-{{ year }}">
+    {{ sectionBar(year, 2, aside = count ~ (" book" if count == 1 else " books"), id = "year-" ~ year) }}
     <ul class="books-grid">
     {%- for book in yearBooks %}
         <li class="books-grid-item">
