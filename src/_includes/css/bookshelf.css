@@ -1,36 +1,18 @@
 /*
- * The shelf reads in the main column like every other page. Each year is a
- * margin grid (global.css): its heading and covers in the main column, the
- * year's count in the margin beside the heading.
+ * Each year is an archive year (global.css): a section bar with the year and
+ * its count, then the covers across the whole frame, margin included.
  */
-.bookshelf-year {
-    margin-top: var(--space-2xl);
-
-    /* The heading's distance from the shelf above moves to the section, so
-       the heading starts the grid and the count can be measured from its
-       top: 0.277em is an h2's cap top at 1.2 leading, 0.402em the label's. */
-    & > h2 {
-        margin-top: 0;
-    }
-
-}
-
-@media only screen and (min-width: 720px) {
-    .bookshelf-year > .facts {
-        margin-top: calc(0.277 * var(--font-size-3) - 0.402 * var(--font-size--2));
-    }
-}
-
 .books-grid {
     font-family: var(--font-family-ui);
     margin: var(--space-l) 0 0 0;
     padding: 0;
     display: grid;
     /* The covers are 320px files, a few as narrow as 257px. A 140px floor
-       sets four across the main column at its widest and two on a phone,
-       never one. Wherever two or more fit, a column stays under the
-       narrowest file; the item cap covers the rest. */
-    grid-template-columns: repeat(auto-fill, minmax(min(140px, calc((100% - var(--space-m)) / 2)), 1fr));
+       sets two across on a phone, never one; a floor of a fifth of the row
+       stops it at five across the frame at its widest. Wherever two or
+       more fit, a column stays under the narrowest file; the item cap
+       covers the rest. */
+    grid-template-columns: repeat(auto-fill, minmax(max(min(140px, calc((100% - var(--space-m)) / 2)), calc((100% - 4 * var(--space-m)) / 5)), 1fr));
     grid-template-rows: auto;
     gap: var(--space-m);
     row-gap: var(--space-m);

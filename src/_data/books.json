@@ -1,6 +1,17 @@
 {
   "books": [
     {
+      "title": "The Engineering Executive's Primer",
+      "author": "Will Larson",
+      "year": 2026,
+      "rating": 3,
+      "type": "book",
+      "link": "https://bookshop.org/book/9781098149482",
+      "slug": "the_engineering_executives_primer",
+      "isbn_13": 9781098149482,
+      "favorite": false
+    },
+    {
       "title": "The Worlds I See",
       "author": "Fei-Fei Li",
       "year": 2026,
