@@ -18,7 +18,7 @@ export default [
     {
         organisation: "Adobe",
         title: "Design systems and design engineering",
-        summary: "Engineering leader for Adobe’s Design organization, with focus on AI prototyping, new product incubation, and Adobe’s design system, Spectrum."
+        summary: "Engineering leader for Adobe’s Design organization, with focus on AI prototyping, new product incubation, and its design system, Spectrum."
     },
     {
         organisation: "Adobe",

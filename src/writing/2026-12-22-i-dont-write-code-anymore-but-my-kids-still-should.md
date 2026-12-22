@@ -1,6 +1,6 @@
 ---
 title: "I don’t write code anymore, but my kids still should"
-description: "Building robots with my son showed me why kids should still learn to code."
+description: "Building robots with my son reminded me why kids should still learn to code."
 tags: ["ai", "programming", "personal"]
 image: "/assets/images/og/i_dont_write_code_anymore@1200x630.png"
 ---
