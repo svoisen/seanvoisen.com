@@ -11,9 +11,14 @@
  */
 export default [
     {
+        organisation: "Figma",
+        title: "Expressive design",
+        summary: "Engineering leader for teams working on new expressive capabilities in Figma like motion, shaders, generative images, and advanced vector drawing."
+    },
+    {
         organisation: "Adobe",
         title: "Design systems and design engineering",
-        summary: "Engineering leader for Adobe's Design organization, with focus on AI prototyping, new product incubation, and design systems."
+        summary: "Engineering leader for Adobe’s Design organization, with focus on AI prototyping, new product incubation, and Adobe’s design system, Spectrum."
     },
     {
         organisation: "Adobe",
@@ -24,11 +29,6 @@ export default [
         organisation: "Adobe",
         title: "Adobe XD",
         summary: "Graphics rendering and application performance engineering."
-    },
-    {
-        organisation: "Adobe",
-        title: "Design Studio and Digital Publishing Suite",
-        summary: "iPad magazine publishing tools and new product incubation."
     },
     {
         organisation: "Mozilla",
