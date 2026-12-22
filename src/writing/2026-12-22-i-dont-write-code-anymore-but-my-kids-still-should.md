@@ -21,7 +21,7 @@ Here in 2026, however, such a belief in the power of learning to program seems a
 
 So, if I don’t write code for my job, and it seems unlikely anyone will in the future, why make my kids do it? What value is there in programming as a literacy these days? Why not teach them to use AI instead, to prepare them with the supposed skills they need for the world they’re actually going to inherit?
 
-The answer is simple: so much would be lost. Building robots with my son reminded me just how much.
+The answer is simple: so much would be lost.
 
 While we were tinkering with our jury-rigged circle-drawing robot, my son asked if we could make the bot (really just a servo propped on cardboard with a pen jammed through a hole) follow the micro:bit as he tilted it. That is, he wanted to know if we could make it so that tilting the micro:bit left or right would swing the arm attached to the servo the same way. The answer to his question was "yes," but the _how_ would require an entire lesson in a mathematical concept he’d never encountered: [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation).
 
