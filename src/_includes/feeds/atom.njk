@@ -15,8 +15,8 @@
   </author>
   {%- for post in collection | reverse | head(10) %}
   {%- set absolutePostUrl %}{{ post.url | htmlBaseUrl(site.base) }}{% endset %}
-  {#- Same image the page's og:image carries, so the thumbnail matches whether a reader uses the feed or scrapes the page. #}
-  {%- set absoluteImageUrl %}{{ (post.data.image or site.og.image) | htmlBaseUrl(site.base) }}{% endset %}
+  {#- A post's own image only, the one its og:image carries. A post without one sends none: the site's default card would then repeat down the feed, and a reader that finds the same image on most entries can take it for the feed's own picture (Readwise Reader shows it in place of the icon). Readers that want a thumbnail for such a post get the default from the page's og:image. #}
+  {%- set absoluteImageUrl %}{% if post.data.image %}{{ post.data.image | htmlBaseUrl(site.base) }}{% endif %}{% endset %}
   <entry>
     <title>{{ post.data.title }}</title>
     <link href="{{ absolutePostUrl }}" rel="alternate" type="text/html" />
@@ -29,8 +29,10 @@
     {%- for tag in post.data.tags %}
     <category term="{{ tag }}" />
     {%- endfor %}
+    {%- if absoluteImageUrl %}
     <media:thumbnail url="{{ absoluteImageUrl }}" />
     <media:content url="{{ absoluteImageUrl }}" medium="image" />
+    {%- endif %}
     <content type="html">{{ post.content | renderTransforms(post.data.page, site.base) }}</content>
   </entry>
   {%- endfor %}
