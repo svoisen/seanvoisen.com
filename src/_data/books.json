@@ -1,6 +1,17 @@
 {
   "books": [
     {
+      "title": "Mindstorms",
+      "author": "Seymour Papert",
+      "year": 2026,
+      "rating": 3.5,
+      "type": "book",
+      "link": "https://bookshop.org/book/9781541675124",
+      "slug": "mindstorms",
+      "isbn_13": 9781541675124,
+      "favorite": false
+    },
+    {
       "title": "A Canticle for Leibowitz",
       "author": "Walter M. Miller Jr.",
       "year": 2026,
@@ -100,7 +111,7 @@
       "favorite": false
     },
     {
-      "title": "Leisure",
+      "title": "Leisure: The Basis of Culture",
       "author": "Josef Pieper",
       "year": 2026,
       "rating": 4.5,
@@ -188,8 +199,8 @@
       "favorite": false
     },
     {
-      "title": "Philosophy of Walking",
-      "author": "Frédéric Gros, John Howe",
+      "title": "A Philosophy of Walking",
+      "author": "Frédéric Gros",
       "year": 2026,
       "rating": 3,
       "type": "book",
