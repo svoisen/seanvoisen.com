@@ -1,6 +1,17 @@
 {
   "books": [
     {
+      "title": "A Canticle for Leibowitz",
+      "author": "Walter M. Miller Jr.",
+      "year": 2026,
+      "rating": 4,
+      "type": "book",
+      "link": "https://bookshop.org/book/9780553273816",
+      "slug": "a_canticle_for_leibowitz",
+      "isbn_13": 9780553273816,
+      "favorite": false
+    },
+    {
       "title": "The Engineering Executive's Primer",
       "author": "Will Larson",
       "year": 2026,
